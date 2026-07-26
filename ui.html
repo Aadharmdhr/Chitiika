@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chitikka</title>
+<style>
+
+  /* ---------------------------------------------------
+     Chitikka - Hair Recommendation UI (frontend only)
+     Made for 2nd sem 1st year project
+     No ML / backend logic here yet, just the interface
+  --------------------------------------------------- */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #eafafa;
+    margin: 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .card {
+    background-color: #3cbcb8;
+    width: 700px;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+  }
+
+  .logo {
+    text-align: center;
+    color: #2323e0;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  /* -------- Page 1: Upload page -------- */
+
+  .upload-grid {
+    display: flex;
+    gap: 20px;
+  }
+
+  .upload-box {
+    flex: 1.4;
+    background-color: #e9eeee;
+    height: 320px;
+    border-radius: 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 15px;
+    font-size: 15px;
+    color: #333;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .upload-box img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .right-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hair-ref-box {
+    background-color: #f4f4f4;
+    height: 130px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .hair-type-input {
+    background-color: #f4f4f4;
+    border-radius: 4px;
+    padding: 8px;
+    text-align: center;
+    border: none;
+    font-size: 14px;
+  }
+
+  .logo-box {
+    background-color: #f4f4f4;
+    height: 130px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+  }
+
+  .submit-btn {
+    display: block;
+    margin: 25px auto 0 auto;
+    background-color: #2f5c46;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 15px 60px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .submit-btn:hover {
+    background-color: #274d3b;
+  }
+
+  /* -------- Page 2: Results page -------- */
+
+  .faceshape-box {
+    background-color: #2f5c46;
+    color: #ddd;
+    height: 130px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .results-grid {
+    display: flex;
+    gap: 20px;
+  }
+
+  .results-col {
+    flex: 1;
+  }
+
+  .results-col h4 {
+    color: #1c1c1c;
+    margin-bottom: 10px;
+  }
+
+  .style-box {
+    background-color: #d6f3ee;
+    color: #1c4b45;
+    height: 60px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .ref-box {
+    background-color: #e6e6e6;
+    color: #333;
+    height: 60px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+
+  .tips-box {
+    background-color: #fbf8f1;
+    min-height: 130px;
+    border-radius: 6px;
+    margin-top: 10px;
+    padding: 15px;
+    font-size: 14px;
+    color: #333;
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: #103c33;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- ================= PAGE 1: UPLOAD PAGE ================= -->
+  <div class="card" id="uploadPage">
+
+    <div class="logo">Chitikka</div>
+
+    <div class="upload-grid">
+
+      <!-- left side, photo upload -->
+      <label class="upload-box" id="uploadBox" for="photoInput">
+        Upload Your Photo
+      </label>
+      <input type="file" id="photoInput" accept="image/*" class="hidden">
+
+      <!-- right side -->
+      <div class="right-col">
+
+        <div class="hair-ref-box">
+          Hair Type References
+          <!-- TODO: put example images of hair types here (straight, wavy, curly, coily) -->
+        </div>
+
+        <input type="text" class="hair-type-input" id="hairTypeInput" placeholder="Your Hair Type">
+
+        <div class="logo-box">
+          Chitikka Logo
+        </div>
+
+      </div>
+
+    </div>
+
+    <button class="submit-btn" id="submitBtn">SUBMIT</button>
+
+  </div>
+
+
+  <!-- ================= PAGE 2: RESULTS PAGE ================= -->
+  <div class="card hidden" id="resultsPage">
+
+    <div class="logo">Chitikka</div>
+
+    <div class="faceshape-box" id="faceShapeBox">
+      Your Face Shape
+    </div>
+
+    <div class="results-grid">
+
+      <div class="results-col">
+        <h4>Recommended Styles</h4>
+        <div class="style-box">Style 1</div>
+        <div class="style-box">Style 2</div>
+        <div class="style-box">Style 3</div>
+      </div>
+
+      <div class="results-col">
+        <h4>Photo References</h4>
+        <div class="ref-box">Reference 1</div>
+        <div class="ref-box">Reference 2</div>
+        <div class="ref-box">Reference 3</div>
+      </div>
+
+    </div>
+
+    <h4>Styling Tips</h4>
+    <div class="tips-box" id="tipsBox">
+      <!-- styling tips text will go here -->
+    </div>
+
+    <button class="back-btn" id="backBtn">&larr; Try another photo</button>
+
+  </div>
+
+<script>
+
+  // ---------------------------------------------------
+  // Chitikka - basic frontend logic
+  // This ONLY handles switching pages and showing the
+  // uploaded photo. There is no real face detection or
+  // recommendation logic here, that part is not my job.
+  // ---------------------------------------------------
+
+  const uploadPage = document.getElementById("uploadPage");
+  const resultsPage = document.getElementById("resultsPage");
+
+  const uploadBox = document.getElementById("uploadBox");
+  const photoInput = document.getElementById("photoInput");
+  const submitBtn = document.getElementById("submitBtn");
+  const backBtn = document.getElementById("backBtn");
+
+  const faceShapeBox = document.getElementById("faceShapeBox");
+  const tipsBox = document.getElementById("tipsBox");
+  const hairTypeInput = document.getElementById("hairTypeInput");
+
+  // show a preview of the uploaded photo inside the upload box
+  photoInput.addEventListener("change", function () {
+    const file = photoInput.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        uploadBox.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        uploadBox.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  submitBtn.addEventListener("click", function () {
+
+    // TODO (Person 1 - CV/ML lead): send photoInput.files[0]
+    // to the face detection + landmark model here, get back
+    // the landmark coordinates
+
+    // TODO (Person 1): calculate face ratios from landmarks
+    // and compare to the average face shape data to get the
+    // predicted face shape (oval / round / square / heart /
+    // diamond / oblong)
+
+    // TODO (Person 2 - data/recommendation lead): use the
+    // predicted face shape to look up matching hairstyles
+    // and styling tips from the hairstyle database
+
+    // for now, just fake it so the UI can be shown/demoed:
+    faceShapeBox.textContent = "Your Face Shape: Oval (placeholder)";
+    tipsBox.textContent = "Styling tips will show up here once the recommendation logic is connected.";
+
+    uploadPage.classList.add("hidden");
+    resultsPage.classList.remove("hidden");
+  });
+
+  backBtn.addEventListener("click", function () {
+    resultsPage.classList.add("hidden");
+    uploadPage.classList.remove("hidden");
+  });
+
+</script>
+
+</body>
+</html>
